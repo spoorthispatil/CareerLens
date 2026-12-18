@@ -1,6 +1,3 @@
-# Trained model files (retrained on startup)
-models/*.pkl
-models/*.joblib
 
 # Reports
 reports/*.png

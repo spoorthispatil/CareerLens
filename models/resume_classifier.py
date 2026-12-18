@@ -23,8 +23,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.preprocessing import LabelEncoder
-import matplotlib.pyplot as plt
-import seaborn as sns
 
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "resume_classifier.pkl")
 ENCODER_PATH = os.path.join(os.path.dirname(__file__), "label_encoder.pkl")
@@ -156,6 +154,10 @@ class ResumeClassifier:
         classes = self.label_encoder.classes_
 
         cm = confusion_matrix(y_true, y_pred)
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        import seaborn as sns
         plt.figure(figsize=(12, 9))
         sns.heatmap(
             cm, annot=True, fmt="d", cmap="Blues",
